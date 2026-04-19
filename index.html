@@ -1,0 +1,310 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#C9A96E;--gold-light:#E8D5B0;--dark:#1A1208;--cream:#FAF6EF;--warm:#F2EAD8;
+    --text:#2C2008;--muted:#7A6A4F;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+  nav{background:var(--dark);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--gold)}
+  .logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.3rem;padding:1rem 0;letter-spacing:0.05em}
+  .logo span{font-style:italic;font-weight:400}
+  .nav-links{display:flex;gap:0;list-style:none}
+  .nav-links li a{color:#D4C4A0;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;padding:1.2rem 1rem;display:block;cursor:pointer;transition:color 0.2s;text-decoration:none;border:none;background:none}
+  .nav-links li a:hover,.nav-links li a.active{color:var(--gold)}
+  section{display:none}
+  section.active{display:block}
+
+  /* HOME */
+  .hero{background:var(--dark);min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(201,169,110,0.12),transparent)}
+  .hero-ornament{color:var(--gold);font-size:2rem;letter-spacing:1rem;opacity:0.5;margin-bottom:1.5rem}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5rem);color:#FAF6EF;line-height:1.1;margin-bottom:0.5rem}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero-tag{font-size:0.85rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0.9}
+  .hero p{color:#B8A88A;font-size:1.05rem;max-width:520px;line-height:1.8;margin-bottom:2.5rem}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+  .btn-gold{background:var(--gold);color:var(--dark);padding:0.75rem 2rem;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;font-weight:500;transition:all 0.2s}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-outline{background:transparent;color:var(--gold);padding:0.75rem 2rem;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--gold);cursor:pointer;font-weight:500;transition:all 0.2s}
+  .btn-outline:hover{background:rgba(201,169,110,0.1)}
+  .section-label{text-align:center;font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+  .section-title{font-family:'Playfair Display',serif;text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:3rem;color:var(--dark)}
+  .divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem}
+  .divider-line{width:60px;height:1px;background:var(--gold)}
+  .divider-dot{width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg)}
+  .cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:900px;margin:0 auto}
+  .feat-card{background:#fff;border:1px solid var(--gold-light);padding:2rem 1.5rem;text-align:center}
+  .feat-icon{font-size:1.5rem;margin-bottom:1rem;color:var(--gold)}
+  .feat-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:0.75rem;color:var(--dark)}
+  .feat-card p{font-size:0.88rem;color:var(--muted);line-height:1.7}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:900px;margin:0 auto}
+  .why-item{background:var(--warm);border-left:3px solid var(--gold);padding:1.25rem 1.5rem}
+  .why-item p{font-size:0.9rem;color:var(--text);line-height:1.6}
+  .reviews{background:var(--dark);padding:4rem 2rem;text-align:center}
+  .reviews .section-title,.reviews .section-label{color:var(--gold-light)}
+  .reviews .section-title{color:#FAF6EF}
+  .review-cards{display:flex;flex-direction:column;gap:1.5rem;max-width:700px;margin:0 auto}
+  .review-card{background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);padding:1.75rem 2rem;text-align:left}
+  .stars{color:var(--gold);font-size:0.85rem;letter-spacing:0.1em;margin-bottom:0.75rem}
+  .review-card p{color:#C4B49A;font-size:0.95rem;line-height:1.8;font-style:italic;margin-bottom:0.75rem}
+  .reviewer{font-size:0.8rem;color:var(--gold);letter-spacing:0.1em}
+  .pad{padding:5rem 2rem}
+  footer{background:var(--dark);border-top:1px solid var(--gold);padding:2.5rem 2rem;text-align:center}
+  .footer-name{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;margin-bottom:1rem}
+  .footer-info{display:flex;flex-direction:column;gap:0.4rem}
+  .footer-info p{color:#8A7A62;font-size:0.85rem}
+  .footer-info span{color:var(--gold-light)}
+  .copy{color:#4A3D2A;font-size:0.75rem;margin-top:1.5rem;letter-spacing:0.05em}
+
+  /* MENU */
+  .menu-hero{background:var(--dark);padding:4rem 2rem;text-align:center;border-bottom:1px solid var(--gold)}
+  .menu-hero h1{font-family:'Playfair Display',serif;color:#FAF6EF;font-size:2.5rem}
+  .menu-hero p{color:var(--gold);font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-top:0.5rem}
+  .menu-body{max-width:800px;margin:0 auto;padding:4rem 2rem}
+  .menu-cat{margin-bottom:3rem}
+  .cat-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .cat-line{flex:1;height:1px;background:var(--gold-light)}
+  .cat-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dark);white-space:nowrap}
+  .menu-items{display:flex;flex-direction:column;gap:0}
+  .menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:0.9rem 0;border-bottom:1px dashed var(--gold-light)}
+  .menu-item:last-child{border-bottom:none}
+  .item-name{font-size:0.95rem;color:var(--text)}
+  .item-price{font-family:'Playfair Display',serif;color:var(--gold);font-size:1rem;font-weight:600;white-space:nowrap;margin-left:1rem}
+
+  /* ABOUT */
+  .about-hero{background:var(--dark);padding:4rem 2rem;text-align:center;border-bottom:1px solid var(--gold)}
+  .about-hero h1{font-family:'Playfair Display',serif;color:#FAF6EF;font-size:2.5rem}
+  .about-body{max-width:800px;margin:0 auto;padding:4rem 2rem}
+  .about-block{margin-bottom:2.5rem}
+  .about-block h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:1rem}
+  .about-block p{color:var(--muted);font-size:0.95rem;line-height:1.9}
+  .mission-box{background:var(--dark);color:var(--gold-light);padding:2rem;border-left:4px solid var(--gold);margin:2rem 0;font-size:0.95rem;line-height:1.8;font-style:italic}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--gold-light);border:1px solid var(--gold-light);margin:3rem 0}
+  .contact-item{background:var(--cream);padding:2rem 1.5rem;text-align:center}
+  .contact-label{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+  .contact-val{font-size:0.9rem;color:var(--text);line-height:1.6}
+</style>
+
+<nav>
+  <div class="logo">Asta <span>Regalia</span> Café</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="show('home',this)">Home</a></li>
+    <li><a href="#" onclick="show('menu',this)">Menu</a></li>
+    <li><a href="#" onclick="show('about',this)">About</a></li>
+    <li><a href="#" onclick="show('contact',this)">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-ornament">✦ ✦ ✦</div>
+    <p class="hero-tag">Est. 2024 &nbsp;·&nbsp; Fine Casual Dining</p>
+    <h1>Where <em>Elegance</em><br>Meets Flavor</h1>
+    <p>Welcome to Asta Regalia Café — a place where every bite tells a story. Experience a blend of rich flavors, aesthetic ambiance, and unforgettable moments.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="show('contact',document.querySelectorAll('.nav-links a')[3])">Reserve Your Table</button>
+      <button class="btn-outline" onclick="show('menu',document.querySelectorAll('.nav-links a')[1])">Explore Menu</button>
+    </div>
+  </div>
+
+  <div class="pad" style="background:var(--cream)">
+    <p class="section-label">Crafted With Passion</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <h2 class="section-title">Our Specialties</h2>
+    <div class="cards-row">
+      <div class="feat-card">
+        <div class="feat-icon">☕</div>
+        <h3>Handcrafted Beverages</h3>
+        <p>Premium ingredients, carefully blended into beverages that delight every sip.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🍽</div>
+        <h3>Gourmet Meals</h3>
+        <p>Freshly prepared dishes with quality ingredients and a chef's personal touch.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✨</div>
+        <h3>Aesthetic Ambiance</h3>
+        <p>A cozy, Instagram-worthy dining space designed for every kind of occasion.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad" style="background:var(--warm)">
+    <p class="section-label">Our Promise</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <h2 class="section-title">Why Asta Regalia?</h2>
+    <div class="why-grid">
+      <div class="why-item"><p>Elegant and Instagram-worthy interiors you'll love to photograph.</p></div>
+      <div class="why-item"><p>Fresh, hygienic, and high-quality food prepared with care every day.</p></div>
+      <div class="why-item"><p>Friendly, warm staff and quick service that feels like home.</p></div>
+      <div class="why-item"><p>Perfect for dates, friends, family outings, or peaceful solo visits.</p></div>
+    </div>
+  </div>
+
+  <div class="reviews">
+    <p class="section-label" style="color:var(--gold)">Guest Voices</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <h2 class="section-title" style="color:#FAF6EF;margin-bottom:2.5rem">What Our Guests Say</h2>
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Absolutely loved the vibe and the food! A perfect place to relax and unwind with great company."</p>
+        <div class="reviewer">— Happy Customer</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The desserts here are absolutely to die for. The chocolate lava cake alone is worth the visit!"</p>
+        <div class="reviewer">— Delighted Guest</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Asta Regalia Café</div>
+    <div class="footer-info">
+      <p>📍 <span>Your City, India</span></p>
+      <p>📞 <span>98765XXXXX</span></p>
+      <p>📧 <span>astaregalia@email.com</span></p>
+    </div>
+    <p class="copy">© 2024 Asta Regalia Café · All Rights Reserved</p>
+  </footer>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-hero">
+    <h1>Our Menu</h1>
+    <p>Crafted fresh, served with love</p>
+  </div>
+  <div class="menu-body">
+    <div class="menu-cat">
+      <div class="cat-head"><div class="cat-line"></div><div class="cat-title">Starters</div><div class="cat-line"></div></div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="item-name">Garlic Bread</span><span class="item-price">₹120</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Balls</span><span class="item-price">₹180</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Tikka</span><span class="item-price">₹220</span></div>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="cat-head"><div class="cat-line"></div><div class="cat-title">Main Course</div><div class="cat-line"></div></div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="item-name">White Sauce Pasta</span><span class="item-price">₹250</span></div>
+        <div class="menu-item"><span class="item-name">Margherita Pizza</span><span class="item-price">₹300</span></div>
+        <div class="menu-item"><span class="item-name">Veg Burger Combo</span><span class="item-price">₹200</span></div>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="cat-head"><div class="cat-line"></div><div class="cat-title">Beverages</div><div class="cat-line"></div></div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="item-name">Cold Coffee</span><span class="item-price">₹150</span></div>
+        <div class="menu-item"><span class="item-name">Mojito (Mint / Lemon)</span><span class="item-price">₹130</span></div>
+        <div class="menu-item"><span class="item-name">Hot Chocolate</span><span class="item-price">₹180</span></div>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="cat-head"><div class="cat-line"></div><div class="cat-title">Desserts</div><div class="cat-line"></div></div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="item-name">Chocolate Lava Cake</span><span class="item-price">₹170</span></div>
+        <div class="menu-item"><span class="item-name">Brownie with Ice Cream</span><span class="item-price">₹200</span></div>
+        <div class="menu-item"><span class="item-name">Cheesecake</span><span class="item-price">₹220</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-name">Asta Regalia Café</div>
+    <div class="footer-info">
+      <p>📍 <span>Your City, India</span></p>
+      <p>📞 <span>98765XXXXX</span></p>
+      <p>📧 <span>astaregalia@email.com</span></p>
+    </div>
+    <p class="copy">© 2024 Asta Regalia Café · All Rights Reserved</p>
+  </footer>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-hero">
+    <h1>About Us</h1>
+  </div>
+  <div class="about-body">
+    <div class="about-block">
+      <h2>Our Story</h2>
+      <p>At Asta Regalia Café, we believe food is not just about taste — it's an experience. Our café is designed to bring together elegance, comfort, and delicious flavors under one roof. We aim to create a space where people can relax, connect, and enjoy quality time with great food.</p>
+    </div>
+    <div class="mission-box">
+      "To serve high-quality food with love, creativity, and consistency while creating a memorable dining experience for every guest who walks through our doors."
+    </div>
+    <div class="about-block">
+      <h2>What Makes Us Special</h2>
+      <p>Every dish at Asta Regalia is prepared with carefully sourced ingredients and a genuine passion for hospitality. From our aesthetic interiors to our handcrafted beverages, every detail is curated to make your visit truly special.</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-name">Asta Regalia Café</div>
+    <div class="footer-info">
+      <p>📍 <span>Your City, India</span></p>
+      <p>📞 <span>98765XXXXX</span></p>
+      <p>📧 <span>astaregalia@email.com</span></p>
+    </div>
+    <p class="copy">© 2024 Asta Regalia Café · All Rights Reserved</p>
+  </footer>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="about-hero">
+    <h1>Contact Us</h1>
+  </div>
+  <div class="about-body">
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-label">Address</div>
+        <div class="contact-val">Your City, India</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">98765XXXXX</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-val">astaregalia@email.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Opening Hours</div>
+        <div class="contact-val">Monday – Sunday<br>10 AM – 10 PM</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <p style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dark);margin-bottom:1rem">Ready to visit us?</p>
+      <button class="btn-gold" style="font-size:0.82rem">Get Directions</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-name">Asta Regalia Café</div>
+    <div class="footer-info">
+      <p>📍 <span>Your City, India</span></p>
+      <p>📞 <span>98765XXXXX</span></p>
+      <p>📧 <span>astaregalia@email.com</span></p>
+    </div>
+    <p class="copy">© 2024 Asta Regalia Café · All Rights Reserved</p>
+  </footer>
+</section>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  return false;
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',function(e){e.preventDefault();});
+});
+</script>
